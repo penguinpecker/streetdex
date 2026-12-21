@@ -192,11 +192,11 @@ div.studio{text-align:center;padding:15px 0}
 nav,.scanBtn{display:none}header .frame{height:64px}
 .avatar{width:38px;height:38px;font-size:19px;margin:0}
 .avatar.current{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent),transparent 65%)}
-footer{display:flex;position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:7px 5px max(9px,env(safe-area-inset-bottom))}
-footer button{flex:1;flex-direction:column;gap:4px;font-size:11px;height:52px}
-footer button svg{width:22px;height:22px}
+footer{display:flex;position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px max(8px,env(safe-area-inset-bottom))}
+footer button{flex:1;min-width:0;flex-direction:column;gap:3px;font-size:10px;height:50px}
+footer button svg{width:20px;height:20px}
 footer button.current{color:var(--accent)}
-footer button:nth-child(3) svg{color:#10120c;border-radius:17px;background:var(--lime);width:50px;height:50px;padding:12px}
+footer button:nth-child(3) svg{color:#10120c;border-radius:14px;background:var(--lime);width:42px;height:42px;padding:10px}
 footer button:nth-child(3) span{display:none}
 main{padding:18px 0 110px}
 .balance{background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px;padding:0 12px;gap:7px}
@@ -397,12 +397,15 @@ body.lightMode .txRight .l1Delta{color:#0b5ea8}
  .txFeed{padding:6px 13px}
 }
 
-/* Mobile Goals Header Button & Card Battle Arena */
-.mobileGoalBtn{display:none}
+/* Mobile Header, Marketplace Pulse & Card Battle Arena */
+.sectionLabel{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.marketPulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.pulseBox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pulseBox span{display:block;font-size:11px;color:var(--muted)}
+.pulseBox b{display:block;font:italic 800 20px/1.15 'Barlow Condensed',sans-serif;margin-top:2px}
+.fighterOwner,.hpMeta,.statLabel{font-size:11px;font-weight:600;color:var(--muted)}
 @media(max-width:900px){
- .mobileGoalBtn{display:inline-flex;flex:none;width:36px;height:36px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--muted);margin-left:auto}
- .mobileGoalBtn.current{color:var(--accent);border-color:var(--accent)}
- .balance{margin-left:0;flex:none}
+ .balance{margin-left:auto;flex:none}
  .logo,.avatar{flex:none}
 }
 .cardStatsRow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}

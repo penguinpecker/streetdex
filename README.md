@@ -11,9 +11,9 @@ Spot real cars with your phone camera (processed locally via zero-shot CLIP ONNX
 
 ## Android App Preview (Running Live on Pixel 7 Emulator)
 
-| Garage & 3D Collector Cards | Pokémon-Style Card Battle Arena | Live MagicBlock ER & Devnet Txns | 4/4 Verified Smart Contracts |
+| Garage & 3D Collector Cards | Marketplace (Dealer & P2P) | Pokémon-Style Card Battle Arena | Live MagicBlock & Devnet Activity |
 | :---: | :---: | :---: | :---: |
-| ![Garage](docs/screenshots/garage.png) | ![Battle Arena](docs/screenshots/battle-arena.png) | ![On-Chain Txns](docs/screenshots/onchain-txns.png) | ![Verified Contracts](docs/screenshots/verified-contracts.png) |
+| ![Garage](docs/screenshots/garage.png) | ![Marketplace](docs/screenshots/marketplace.png) | ![Battle Arena](docs/screenshots/battle-arena.png) | ![On-Chain Activity](docs/screenshots/onchain-txns.png) |
 
 ---
 

@@ -16,10 +16,10 @@ import { players, names, num, resolveBattle } from './rules'
 
 const WAGERS = [100, 250, 500, 1000]
 const MOVE_META = {
-  spd: { label: 'Velocity Strike', short: 'SPD', icon: Gauge },
-  pwr: { label: 'Redline Surge', short: 'PWR', icon: Flame },
+  spd: { label: 'Velocity', short: 'SPD', icon: Gauge },
+  pwr: { label: 'Redline', short: 'PWR', icon: Flame },
   trq: { label: 'Apex Grip', short: 'TRQ', icon: Shield },
-  rar: { label: 'Collector Aura', short: 'RAR', icon: Sparkles },
+  rar: { label: 'Aura', short: 'RAR', icon: Sparkles },
 }
 
 export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
@@ -30,7 +30,7 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
   const [myIdx, setMyIdx] = useState(() => myOwned[0]?.i ?? 0)
   const [oppIdx, setOppIdx] = useState(() => oppOwned[0]?.i ?? 3)
   const [wager, setWager] = useState(250)
-  const [stage, setStage] = useState('select') // select | fight | settled
+  const [stage, setStage] = useState('select')
   const [moves, setMoves] = useState([])
   const [specialRound, setSpecialRound] = useState(-1)
   const [log, setLog] = useState([])
@@ -44,8 +44,8 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
   if (!myCar || !oppCar) {
     return (
       <div className="empty">
-        <h3>Card Arena Locked</h3>
-        <p>Both collectors need at least one car card in their garage to battle. Spot a car IRL or buy one from the Market.</p>
+        <h3>Battle Arena</h3>
+        <p>Collect a car card to enter the arena.</p>
         <button className="btn primary" onClick={() => nav('Spot')}>Spot a car</button>
       </div>
     )
@@ -80,10 +80,9 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
     setTimeout(() => setHit(''), 420)
 
     const moveName = r.useSpecA ? myCar.stats.move : MOVE_META[r.statA].label
-    const oppMove = r.useSpecB ? oppCar.stats.move : MOVE_META[r.statB].label
     setLog((prev) => [
       ...prev,
-      `R${r.round}: ${myCar.name} used ${moveName} (−${r.dmgToB} HP) · ${oppCar.name} countered with ${oppMove} (−${r.dmgToA} HP)`,
+      `Round ${r.round} · ${moveName} (−${r.dmgToB} vs −${r.dmgToA} HP)`,
     ])
 
     if (nextMoves.length >= 3) {
@@ -112,22 +111,17 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
   return (
     <div className="arenaPage">
       <div className="pageTop row spread" style={{ marginBottom: 16 }}>
-        <div>
-          <div className="mono accent">Card Clash · MagicBlock ER Wager</div>
-          <h2 style={{ marginBottom: 0 }}>Battle Arena</h2>
-        </div>
+        <h2 style={{ margin: 0 }}>Battle Arena</h2>
         <span className="chainPill er">
-          <Zap size={12} /> 0 SOL Settlement
+          <Zap size={12} /> Gasless
         </span>
       </div>
 
-      {/* Live Versus Stage */}
       <div className="panel vsStage">
         <div className="vsGrid">
-          {/* Player Card */}
           <div className={'fighterCard ' + (hit === 'me' ? 'hitFlash' : '')} style={{ '--paint': myCar.color }}>
             <div className="row spread">
-              <span className="mono" style={{ fontSize: 10 }}>{names[user]}</span>
+              <span className="fighterOwner">{names[user]}</span>
               <span className="typeBadge">{myCar.series}</span>
             </div>
             <img src={`/images/${myCar.i}hero.webp`} alt={myCar.full} />
@@ -135,22 +129,21 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
             <div className="hpBar">
               <div style={{ width: `${hp.a}%` }} />
             </div>
-            <div className="row spread mono" style={{ fontSize: 10 }}>
-              <span>HP {hp.a}/100</span>
+            <div className="row spread hpMeta">
+              <span>{hp.a} HP</span>
               <span style={{ color: myCar.color }}>{myCar.tier}</span>
             </div>
           </div>
 
           <div className="vsDivider">
-            <Swords size={22} color="var(--lime)" />
+            <Swords size={20} color="var(--lime)" />
             <span>VS</span>
             <small>{num(wager)} DX</small>
           </div>
 
-          {/* Opponent Card */}
           <div className={'fighterCard ' + (hit === 'opp' ? 'hitFlash' : '')} style={{ '--paint': oppCar.color }}>
             <div className="row spread">
-              <span className="mono" style={{ fontSize: 10 }}>{names[opp]}</span>
+              <span className="fighterOwner">{names[opp]}</span>
               <span className="typeBadge">{oppCar.series}</span>
             </div>
             <img src={`/images/${oppCar.i}hero.webp`} alt={oppCar.full} />
@@ -158,8 +151,8 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
             <div className="hpBar opp">
               <div style={{ width: `${hp.b}%` }} />
             </div>
-            <div className="row spread mono" style={{ fontSize: 10 }}>
-              <span>HP {hp.b}/100</span>
+            <div className="row spread hpMeta">
+              <span>{hp.b} HP</span>
               <span style={{ color: oppCar.color }}>{oppCar.tier}</span>
             </div>
           </div>
@@ -168,96 +161,91 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
         <div className="matchupBar">
           <span>
             {adv > 0
-              ? `⚡ ${myCar.series} beats ${oppCar.series} (+${adv} Type Advantage)`
+              ? `${myCar.series} beats ${oppCar.series} (+${adv})`
               : adv < 0
-                ? `⚠ ${oppCar.series} resists ${myCar.series} (${adv} Matchup)`
-                : `⚖ Neutral Class Matchup (${myCar.series} vs ${oppCar.series})`}
+                ? `${oppCar.series} counters ${myCar.series}`
+                : 'Balanced Matchup'}
           </span>
         </div>
 
-        {/* Stat Comparison */}
         <div className="statGrid">
           {Object.entries(MOVE_META).map(([k, m]) => {
             const vA = myCar.stats[k]
             const vB = oppCar.stats[k]
             return (
               <div key={k} className="statPill">
-                <span className="mono">{m.short}</span>
+                <span className="statLabel">{m.short}</span>
                 <b className={vA >= vB ? 'accent' : ''}>{vA}</b>
-                <small>vs {vB}</small>
+                <small>{vB}</small>
               </div>
             )
           })}
         </div>
       </div>
 
-      {/* Stage 1: Deck & Wager Selection */}
       {stage === 'select' && (
-        <>
-          <div className="panel" style={{ marginBottom: 14 }}>
-            <div className="mono" style={{ marginBottom: 10 }}>1. Choose Your Car Card ({names[user]})</div>
-            <div className="deckRow">
-              {myOwned.map((c) => (
-                <button
-                  key={c.id}
-                  className={'deckPick ' + (myCar.i === c.i ? 'selected' : '')}
-                  style={{ '--paint': c.color }}
-                  onClick={() => setMyIdx(c.i)}
-                >
-                  <img src={`/images/${c.i}side.webp`} alt={c.name} />
-                  <b>{c.name}</b>
-                  <small>{c.series} · PWR {c.stats.pwr}</small>
-                </button>
-              ))}
-            </div>
-
-            <div className="mono" style={{ margin: '14px 0 10px' }}>2. Challenge {names[opp]}&apos;s Card</div>
-            <div className="deckRow">
-              {oppOwned.map((c) => (
-                <button
-                  key={c.id}
-                  className={'deckPick ' + (oppCar.i === c.i ? 'selected' : '')}
-                  style={{ '--paint': c.color }}
-                  onClick={() => setOppIdx(c.i)}
-                >
-                  <img src={`/images/${c.i}side.webp`} alt={c.name} />
-                  <b>{c.name}</b>
-                  <small>{c.series} · PWR {c.stats.pwr}</small>
-                </button>
-              ))}
-            </div>
-
-            <div className="mono" style={{ margin: '14px 0 10px' }}>3. MagicBlock ER Wager Stake</div>
-            <div className="wagerRow">
-              {WAGERS.map((w) => (
-                <button
-                  key={w}
-                  className={'chipBtn ' + (wager === w ? 'active' : '')}
-                  onClick={() => setWager(w)}
-                >
-                  {num(w)} DX
-                </button>
-              ))}
-            </div>
-
-            <button
-              className="btn primary full"
-              disabled={!canAfford || busy}
-              onClick={startMatch}
-            >
-              <Swords size={18} />
-              {canAfford ? `Start 3-Round Clash (${num(wager)} DX)` : 'Insufficient DX for Wager'}
-            </button>
+        <div className="panel" style={{ marginBottom: 14 }}>
+          <div className="sectionLabel">Your Card</div>
+          <div className="deckRow">
+            {myOwned.map((c) => (
+              <button
+                key={c.id}
+                className={'deckPick ' + (myCar.i === c.i ? 'selected' : '')}
+                style={{ '--paint': c.color }}
+                onClick={() => setMyIdx(c.i)}
+              >
+                <img src={`/images/${c.i}side.webp`} alt={c.name} />
+                <b>{c.name}</b>
+                <small>{c.series}</small>
+              </button>
+            ))}
           </div>
-        </>
+
+          <div className="sectionLabel" style={{ marginTop: 14 }}>Opponent</div>
+          <div className="deckRow">
+            {oppOwned.map((c) => (
+              <button
+                key={c.id}
+                className={'deckPick ' + (oppCar.i === c.i ? 'selected' : '')}
+                style={{ '--paint': c.color }}
+                onClick={() => setOppIdx(c.i)}
+              >
+                <img src={`/images/${c.i}side.webp`} alt={c.name} />
+                <b>{c.name}</b>
+                <small>{c.series}</small>
+              </button>
+            ))}
+          </div>
+
+          <div className="sectionLabel" style={{ marginTop: 14 }}>Stake</div>
+          <div className="wagerRow">
+            {WAGERS.map((w) => (
+              <button
+                key={w}
+                className={'chipBtn ' + (wager === w ? 'active' : '')}
+                onClick={() => setWager(w)}
+              >
+                {num(w)} DX
+              </button>
+            ))}
+          </div>
+
+          <button
+            className="btn primary full"
+            disabled={!canAfford || busy}
+            onClick={startMatch}
+          >
+            <Swords size={18} />
+            {canAfford ? `Battle for ${num(wager)} DX` : 'Insufficient DX'}
+          </button>
+        </div>
       )}
 
-      {/* Stage 2: Interactive 3-Round Battle */}
       {stage === 'fight' && (
         <div className="panel" style={{ marginBottom: 14 }}>
           <div className="row spread" style={{ marginBottom: 10 }}>
-            <span className="mono accent">Round {Math.min(3, moves.length + 1)} / 3 · Pick Your Move</span>
-            <span className="mono">{specialRound === -1 ? 'Special Ready' : 'Special Used'}</span>
+            <span className="sectionLabel accent" style={{ margin: 0 }}>Round {Math.min(3, moves.length + 1)} of 3</span>
+            <span className="sectionLabel" style={{ margin: 0 }}>{specialRound === -1 ? 'Special Ready' : 'Special Used'}</span>
           </div>
 
           <div className="moveGrid">
@@ -273,7 +261,7 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
                   <Icon size={17} />
                   <div>
                     <b>{m.label}</b>
-                    <small>{m.short} {myCar.stats[k]}</small>
+                    <small>{myCar.stats[k]}</small>
                   </div>
                 </button>
               )
@@ -287,9 +275,7 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
             onClick={() => playRound(myCar.stats.moveStat, true)}
           >
             <Zap size={17} />
-            {specialRound === -1
-              ? `SIGNATURE: ${myCar.stats.move} (+10 Boost)`
-              : `${myCar.stats.move} already used`}
+            {specialRound === -1 ? myCar.stats.move : 'Special Used'}
           </button>
 
           {log.length > 0 && (
@@ -302,17 +288,16 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
         </div>
       )}
 
-      {/* Stage 3: Settled On-Chain Result */}
       {stage === 'settled' && outcome && (
         <div className={'panel resultCard ' + (outcome.won ? 'won' : 'lost')}>
           <div className="row spread">
-            <span className="mono accent">{outcome.won ? 'VICTORY · MAGICBLOCK ER SETTLED' : 'DEFEAT · MAGICBLOCK ER SETTLED'}</span>
+            <span className="sectionLabel accent" style={{ margin: 0 }}>{outcome.won ? 'Victory' : 'Defeat'}</span>
             <Trophy size={18} color={outcome.won ? 'var(--lime)' : 'var(--muted)'} />
           </div>
           <h3>
             {outcome.won
-              ? `${myCar.name} won +${num(outcome.wager)} DX!`
-              : `${oppCar.name} took −${num(outcome.wager)} DX`}
+              ? `${myCar.name} won +${num(outcome.wager)} DX`
+              : `${oppCar.name} won ${num(outcome.wager)} DX`}
           </h3>
           <div className="battleLog">
             {log.map((line, idx) => (
@@ -328,21 +313,20 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
                 className="btn primary"
                 onClick={() =>
                   inspectTx(outcome.sig, 'er', {
-                    title: `${outcome.won ? 'Won' : 'Lost'} Battle · ${myCar.name} vs ${oppCar.name}`,
+                    title: `${myCar.name} vs ${oppCar.name}`,
                   })
                 }
               >
-                <Activity size={15} /> Inspect On-Chain Tx
+                <Activity size={15} /> View Receipt
               </button>
             )}
           </div>
         </div>
       )}
 
-      {/* Recent On-Chain Battles */}
       {lastBattles.length > 0 && (
         <div className="panel" style={{ marginTop: 14 }}>
-          <div className="mono" style={{ marginBottom: 8 }}>Recent On-Chain Battles</div>
+          <div className="sectionLabel">Recent Battles</div>
           {lastBattles.map((b) => {
             const win = b.winner === user
             return (
@@ -351,16 +335,16 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
                 className="txCardRow"
                 onClick={() =>
                   inspectTx(b.sig, 'er', {
-                    title: `Battle · ${cars[b.i]?.name} vs ${cars[b.oppCar]?.name}`,
+                    title: `${cars[b.i]?.name} vs ${cars[b.oppCar]?.name}`,
                   })
                 }
               >
                 <div className="txLeft">
                   <b>
-                    {win ? 'Won' : 'Lost'} · {cars[b.i]?.name} vs {cars[b.oppCar]?.name}
+                    {cars[b.i]?.name} vs {cars[b.oppCar]?.name}
                   </b>
                   <small>
-                    {names[b.winner]} beat {names[b.loser]} · {b.sig.slice(0, 6)}…{b.sig.slice(-5)}
+                    {names[b.winner]} won
                   </small>
                 </div>
                 <div className="txRight">

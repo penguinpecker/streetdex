@@ -10,7 +10,7 @@ export default function Scan({p,user,api,act,busy}){
  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}})
  if(!mounted.current){s.getTracks().forEach(t=>t.stop());return}
  stream.current=s;video.current.srcObject=s;await video.current.play();enable('on')
- }catch{enable('off');warn('Camera unavailable. Upload a photo or try a sample.')}
+ }catch{enable('off');warn('Camera unavailable. Upload a photo or pick a sample.')}
  }
  async function scan(src){
  warn('');result(null);choose(undefined)
@@ -26,20 +26,19 @@ export default function Scan({p,user,api,act,busy}){
  preview(data);stop();enable('off')
  const r=await api('scan',{user,photo:data.split(',')[1]})
  result(r);if(r.car)choose(r.picks[0])
- else warn('No car detected. Try a clearer photo with the full car in view.')
+ else warn('No car detected. Try a clearer photo.')
  }catch(e){warn(e.message);result({})}finally{if(src?.startsWith('blob:'))URL.revokeObjectURL(src)}
  }
- return <div className="scanner"><div className="mono accent">StreetDex vision</div><h2>Spot a car</h2>
- <div className="finder"><video ref={video} playsInline muted hidden={camera!=='on'}/>{photo?<img src={photo}/>:camera!=='on'&&<><ScanLine size={42}/><b>{camera==='loading'?'Waiting for camera…':'Frame the entire car'}</b></>}
- {photo&&!res&&<div className="analyze">Identifying model…</div>}</div>
+ return <div className="scanner"><h2>Spot a car</h2>
+ <div className="finder"><video ref={video} playsInline muted hidden={camera!=='on'}/>{photo?<img src={photo}/>:camera!=='on'&&<><ScanLine size={42}/><b>{camera==='loading'?'Starting camera…':'Frame the car'}</b></>}
+ {photo&&!res&&<div className="analyze">Identifying…</div>}</div>
  {error&&<p role="alert">{error}</p>}
- {photo?<>{res?.car&&<><p>Confirm the closest match. Predictions cover seven models and may be wrong.</p>
+ {photo?<>{res?.car&&<><p>Select the matching car</p>
  {res.picks.map(i=><button key={i} className={'match row '+(selected===i?'chosen':'')} onClick={()=>choose(i)}><img src={'/images/'+i+'side.webp'}/><b>{cars[i].full}</b>{p.scans.includes(i)?<small>Claimed</small>:selected===i?<Check/>:<ChevronRight/>}</button>)}
  </>}
- {res&&<div className="row actions"><button className="btn" onClick={()=>{preview('');warn('')}}><RotateCcw/> Retake</button>{res.car&&<button className="btn primary" disabled={busy||p.scans.includes(selected)} onClick={()=>act('spot',selected,{ticket:res.ticket})}>{p.scans.includes(selected)?'Already claimed':'Collect card'}</button>}</div>}</>:<>
+ {res&&<div className="row actions"><button className="btn" onClick={()=>{preview('');warn('')}}><RotateCcw/> Retake</button>{res.car&&<button className="btn primary" disabled={busy||p.scans.includes(selected)} onClick={()=>act('spot',selected,{ticket:res.ticket})}>{p.scans.includes(selected)?'Claimed':'Collect Card'}</button>}</div>}</>:<>
  <div className="row actions"><button className="btn primary" disabled={camera==='loading'} onClick={()=>camera==='on'?scan():start()}><Camera/>{camera==='on'?'Capture':'Camera'}</button><button className="btn" onClick={()=>file.current.click()}><ImagePlus/>Upload</button></div>
  <input hidden ref={file} type="file" accept="image/*" onChange={e=>{if(e.target.files[0])scan(URL.createObjectURL(e.target.files[0]));e.target.value=''}}/>
  <p>Try a sample</p><div className="samples">{[6,4,3,5,2,0,1].map(i=><button key={i} title={cars[i].full} onClick={()=>scan('/images/'+i+'spot.webp')}><img src={'/images/'+i+'spot.webp'}/>{p.scans.includes(i)&&<Check/>}</button>)}</div>
- <p>Images are processed locally and discarded. One free claim per model per profile, including samples.</p>
  </>}</div>
 }
