@@ -1,0 +1,13 @@
+{
+  "appId": "com.streetdex.app",
+  "appName": "StreetDex",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "backgroundColor": "#0b0c0e",
+    "allowMixedContent": true
+  }
+}

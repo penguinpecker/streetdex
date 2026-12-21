@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">StreetDex</string>
+    <string name="title_activity_main">StreetDex</string>
+    <string name="package_name">com.streetdex.app</string>
+    <string name="custom_url_scheme">com.streetdex.app</string>
+</resources>
