@@ -38,7 +38,7 @@ export function goals(p){
  ['Full grid','Own all seven models at once.',owned.length,7,2000,2]
  ]
 }
-export function plan(db,{user:u,type:t,i,price,listing,oppCar,wager,moves,specialRound},picks){
+export function plan(db,{user:u,type:t,i,price,listing,oppCar,wager,moves,specialRound,vrfResult},picks){
  const p=db.players[u],c=cars[i],D='authority'
  const check=(ok,msg)=>{if(!ok)throw Error(msg)}
  check(players.includes(u)&&Number.isInteger(i)&&c,'Invalid request')
@@ -64,14 +64,19 @@ export function plan(db,{user:u,type:t,i,price,listing,oppCar,wager,moves,specia
  check(p.cash>=wager,'Insufficient DX for wager')
  check(oppObj.cash>=wager,names[opp]+' has insufficient DX for this wager')
  const res=resolveBattle(i,oppCar,Array.isArray(moves)?moves:[],Number.isInteger(specialRound)?specialRound:-1)
- const winner=res.playerWon?u:opp
- const loser=res.playerWon?opp:u
+ const playerWon=vrfResult?vrfResult.winner===0:res.playerWon
+ const winner=playerWon?u:opp
+ const loser=playerWon?opp:u
  db.players[loser].cash-=wager
  db.players[winner].cash+=wager
  db.players[winner].wins=(db.players[winner].wins||0)+1
  db.players[u].battles=(db.players[u].battles||0)+1
  db.players[opp].battles=(db.players[opp].battles||0)+1
- db.history.unshift({...row,price:wager,from:loser,to:winner,oppCar,winner,loser,hpA:res.hpA,hpB:res.hpB,advA:res.advA})
+ db.history.unshift({
+  ...row,price:wager,from:loser,to:winner,oppCar,winner,loser,
+  hpA:res.hpA,hpB:res.hpB,advA:res.advA,
+  ...(vrfResult?{vrfSig:vrfResult.requestSig,vrfAccount:vrfResult.account,vrfRandomness:vrfResult.randomness,critA:vrfResult.critA,critB:vrfResult.critB}:{})
+ })
  return [loser,winner,wager,null]
  }
  let from=D,to=u,asset

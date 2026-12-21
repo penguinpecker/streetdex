@@ -4,8 +4,8 @@ import {spawn} from 'node:child_process'
 import {createInterface} from 'node:readline'
 import bs58 from 'bs58'
 import {Transaction} from '@solana/web3.js'
-import {read,pay,er,ledger,endpoint,devnetEndpoint,validatorAddress,chainOverview,inspectTx} from './chain.mjs'
-import {players,plan} from './src/rules.js'
+import {read,pay,er,ledger,endpoint,devnetEndpoint,validatorAddress,chainOverview,inspectTx,concludeBattleVrf} from './chain.mjs'
+import {players,plan,resolveBattle} from './src/rules.js'
 const port=Number(process.env.PORT||5213),file='private/state.db',cfg=read()
 const save=x=>{fs.writeFileSync(file+'.tmp',JSON.stringify(x),{mode:0o600});fs.renameSync(file+'.tmp',file)}
 let db=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{players:{},history:[],listings:[]}
@@ -48,7 +48,14 @@ async function act(body){
  await settle()
  if(db.pending)throw Error('A transfer is still confirming')
  const next=structuredClone(db),ticket=tickets.get(body.ticket)
- const args=plan(next,body,ticket?.user===body.user&&ticket.exp>Date.now()?ticket.picks:null)
+ let actionBody=body
+ if(body.type==='battle'){
+  plan(structuredClone(db),body,null)
+  const preview=resolveBattle(body.i,body.oppCar,Array.isArray(body.moves)?body.moves:[],Number.isInteger(body.specialRound)?body.specialRound:-1)
+  const vrfResult=await concludeBattleVrf(body.i,body.oppCar,preview.hpA,preview.hpB)
+  actionBody={...body,vrfResult}
+ }
+ const args=plan(next,actionBody,ticket?.user===body.user&&ticket.exp>Date.now()?ticket.picks:null)
  if(args){
  const [from,to,amount,asset]=args
  try{

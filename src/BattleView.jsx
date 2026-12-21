@@ -94,12 +94,17 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
       })
       if (data) {
         const latestTx = data.history?.[0]
+        const won = latestTx ? latestTx.winner === user : preview.playerWon
         setOutcome({
-          won: preview.playerWon,
+          won,
           hpA: r.hpA,
           hpB: r.hpB,
           wager,
           sig: latestTx?.sig || null,
+          vrfSig: latestTx?.vrfSig || null,
+          vrfRandomness: latestTx?.vrfRandomness || null,
+          critA: latestTx?.critA ?? null,
+          critB: latestTx?.critB ?? null,
         })
         setStage('settled')
       }
@@ -113,7 +118,7 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
       <div className="pageTop row spread" style={{ marginBottom: 16 }}>
         <h2 style={{ margin: 0 }}>Battle Arena</h2>
         <span className="chainPill er">
-          <Zap size={12} /> Gasless
+          <Zap size={12} /> VRF · Gasless
         </span>
       </div>
 
@@ -303,11 +308,28 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
             {log.map((line, idx) => (
               <div key={idx}>{line}</div>
             ))}
+            {outcome.critA !== null && (
+              <div className="accent">
+                MagicBlock VRF Finish · +{outcome.critA} vs +{outcome.critB} Nitro ({outcome.vrfRandomness?.slice(0, 12)}…)
+              </div>
+            )}
           </div>
           <div className="row actions" style={{ marginTop: 14 }}>
             <button className="btn" onClick={() => setStage('select')}>
               <RotateCcw size={15} /> Rematch
             </button>
+            {outcome.vrfSig && (
+              <button
+                className="btn"
+                onClick={() =>
+                  inspectTx(outcome.vrfSig, 'devnet', {
+                    title: `MagicBlock VRF · ${myCar.name} vs ${oppCar.name}`,
+                  })
+                }
+              >
+                <Sparkles size={15} /> VRF Proof
+              </button>
+            )}
             {outcome.sig && (
               <button
                 className="btn primary"
@@ -317,7 +339,7 @@ export default function BattleView({ db, user, act, busy, inspectTx, nav }) {
                   })
                 }
               >
-                <Activity size={15} /> View Receipt
+                <Activity size={15} /> Receipt
               </button>
             )}
           </div>

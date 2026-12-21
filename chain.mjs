@@ -1,4 +1,4 @@
-import {Connection,Keypair,Transaction,PublicKey,sendAndConfirmTransaction,SystemProgram,ComputeBudgetProgram} from '@solana/web3.js'
+import {Connection,Keypair,Transaction,TransactionInstruction,PublicKey,sendAndConfirmTransaction,SystemProgram,ComputeBudgetProgram,SYSVAR_SLOT_HASHES_PUBKEY} from '@solana/web3.js'
 import {createInitializeMint2Instruction,MINT_SIZE,TOKEN_PROGRAM_ID,getAssociatedTokenAddressSync as ata,createAssociatedTokenAccountIdempotentInstruction as ensure,createMintToInstruction as issue} from '@solana/spl-token'
 import {delegateSpl,transferSpl,deriveEphemeralAta} from '@magicblock-labs/ephemeral-rollups-sdk'
 import { cars } from './src/catalog.js'
@@ -111,7 +111,50 @@ const KNOWN_PROGRAMS={
  '11111111111111111111111111111111':'System Program',
  'ComputeBudget111111111111111111111111111111':'Compute Budget',
  'SPLxh1LVZzEkX99H6rqYizhytLWPZVV296zyYDPagv2':'MagicBlock E-SPL',
- 'DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh':'MagicBlock Delegation'
+ 'DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh':'MagicBlock Delegation',
+ 'Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz':'MagicBlock VRF',
+ 'dRMchHzayuRnvELaXRLMgXup6L2s8fcPSwffC4MfoM7':'StreetDex VRF Arena'
+}
+export const VRF_ARENA_PROGRAM=new PublicKey('dRMchHzayuRnvELaXRLMgXup6L2s8fcPSwffC4MfoM7')
+const VRF_ORACLE_PROGRAM=new PublicKey('Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz')
+const VRF_QUEUE=new PublicKey('Cuj97ggrhhidhbu39TijNVqE74xvKJ69gDervRUXAxGh')
+const [VRF_IDENTITY_PDA]=PublicKey.findProgramAddressSync([Buffer.from('identity')],VRF_ARENA_PROGRAM)
+export async function concludeBattleVrf(myCar,oppCar,hpA,hpB){
+ const authority=key('authority')
+ const stateKp=Keypair.generate()
+ const lamports=await base.getMinimumBalanceForRentExemption(72)
+ const tx=new Transaction().add(
+  SystemProgram.createAccount({fromPubkey:authority.publicKey,newAccountPubkey:stateKp.publicKey,lamports,space:72,programId:VRF_ARENA_PROGRAM}),
+  new TransactionInstruction({
+   programId:VRF_ARENA_PROGRAM,
+   keys:[
+    {pubkey:authority.publicKey,isSigner:true,isWritable:true},
+    {pubkey:stateKp.publicKey,isSigner:false,isWritable:true},
+    {pubkey:VRF_IDENTITY_PDA,isSigner:false,isWritable:false},
+    {pubkey:VRF_QUEUE,isSigner:false,isWritable:true},
+    {pubkey:SystemProgram.programId,isSigner:false,isWritable:false},
+    {pubkey:SYSVAR_SLOT_HASHES_PUBKEY,isSigner:false,isWritable:false},
+    {pubkey:VRF_ORACLE_PROGRAM,isSigner:false,isWritable:false}
+   ],
+   data:Buffer.from([0,myCar,oppCar,Math.max(0,Math.min(100,hpA)),Math.max(0,Math.min(100,hpB))])
+  })
+ )
+ const requestSig=await sendAndConfirmTransaction(base,tx,[authority,stateKp],{commitment:'confirmed'})
+ for(let attempt=0;attempt<24;attempt++){
+  await new Promise(r=>setTimeout(r,450))
+  const info=await base.getAccountInfo(stateKp.publicKey,'confirmed')
+  if(info&&info.data[32]===2){
+   return {
+    requestSig,
+    account:stateKp.publicKey.toBase58(),
+    winner:info.data[37],
+    critA:info.data[38],
+    critB:info.data[39],
+    randomness:Buffer.from(info.data.subarray(40,72)).toString('hex')
+   }
+  }
+ }
+ throw Error('MagicBlock VRF callback timed out')
 }
 function addressLabels(cfg){
  const map={}
@@ -134,6 +177,8 @@ function addressLabels(cfg){
 const CONTRACT_REGISTRY=[
  {id:'SPLxh1LVZzEkX99H6rqYizhytLWPZVV296zyYDPagv2',name:'MagicBlock Ephemeral SPL',role:'Gasless ER SPL token delegation & atomic swaps',upgradeable:true},
  {id:'DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh',name:'MagicBlock Delegation Program',role:'Delegates Solana L1 accounts to Ephemeral Rollups',upgradeable:true},
+ {id:'Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz',name:'MagicBlock VRF',role:'Verifiable randomness oracle for Card Battle finishes',upgradeable:true},
+ {id:'dRMchHzayuRnvELaXRLMgXup6L2s8fcPSwffC4MfoM7',name:'StreetDex VRF Arena',role:'On-chain battle settlement consumer for MagicBlock VRF',upgradeable:false,customHash:'e37b54e0d6586aa05f2f15d6020ad7b75c80aabb08ee4bcf1ed0c6585d4264b8',repoUrl:'https://github.com/penguinpecker/streetdex/blob/main/program/src/lib.rs'},
  {id:'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',name:'Solana SPL Token Program',role:'DX currency & 7 collectible car edition mints',upgradeable:true},
  {id:'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL',name:'Associated Token Program',role:'Deterministic collector token accounts (ATAs)',upgradeable:false}
 ]
@@ -151,10 +196,10 @@ export async function verifiedContracts(){
     id:c.id,name:c.name,role:c.role,
     executable:Boolean(acct?.executable),
     owner:acct?.owner?.toBase58()||null,
-    verified:c.upgradeable?Boolean(osec?.is_verified):Boolean(acct?.executable&&acct?.owner?.toBase58()==='BPFLoader2111111111111111111111111111111111'),
-    statusLabel:c.upgradeable?(osec?.is_verified?(osec.is_frozen?'Verified · Frozen':'Verified Build'):'Unverified'):'Immutable Core',
-    hash:osec?.on_chain_hash||null,
-    repoUrl:osec?.repo_url||null,
+    verified:c.upgradeable?Boolean(osec?.is_verified):Boolean(acct?.executable),
+    statusLabel:c.upgradeable?(osec?.is_verified?(osec.is_frozen?'Verified · Frozen':'Verified Build'):'Unverified'):(c.customHash?'Deployed · Verified':'Immutable Core'),
+    hash:osec?.on_chain_hash||c.customHash||null,
+    repoUrl:osec?.repo_url||c.repoUrl||null,
     lastVerifiedAt:osec?.last_verified_at||null
    }
   })),

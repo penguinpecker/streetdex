@@ -1,0 +1,19 @@
+[package]
+name = "streetdex_vrf"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = { version = "=3.0.0", default-features = false }
+ephemeral-vrf-sdk = "=0.18.0"
+
+[profile.release]
+lto = "fat"
+opt-level = "z"
+codegen-units = 1
+overflow-checks = true
+strip = "symbols"

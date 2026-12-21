@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState,lazy,Suspense} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Warehouse,Store,Trophy,ArrowUpRight,ScanLine,Wallet,ChevronRight,ChevronLeft,ChevronDown,X,Box,Search,ArrowDownUp,Check,Activity,Copy,ExternalLink,ShieldCheck,LoaderCircle,Sun,Moon,Star,Layers,ArrowRight,LockKeyhole,Server,Swords} from 'lucide-react'
+import {Warehouse,Store,Trophy,ArrowUpRight,ScanLine,Wallet,ChevronRight,ChevronLeft,ChevronDown,X,Box,Search,ArrowDownUp,Check,Activity,Copy,ExternalLink,ShieldCheck,LoaderCircle,Sun,Moon,Star,Layers,ArrowRight,LockKeyhole,Server,Swords,LogIn,LogOut} from 'lucide-react'
 import '@fontsource-variable/inter'
 import '@fontsource/barlow-condensed/latin-800-italic.css'
 import '@fontsource/barlow-condensed/latin-700.css'
@@ -11,6 +11,7 @@ import {api,getCurrentApiBase,getSavedApiBase,setSavedApiBase,isNativeApp} from 
 import Scan from './Scan'
 import ChainView,{TxInspector,explorerUrl} from './ChainView'
 import BattleView from './BattleView'
+import AuthGate,{useStreetDexAuth} from './AuthGate'
 const view=name=>lazy(()=>import('./Views').then(m=>({default:m[name]})))
 const Holo=view('Holo'),Studio=view('Studio')
 const img=(c,angle='hero')=>'/images/'+c.i+angle+'.webp'
@@ -54,15 +55,17 @@ function HistoryList({db,user,inspectTx}){
  })}</>
 }
 function Profile({db,user,switchTo,toast,nav,inspectTx,refresh}){
- const [status,set]=useState(''),[light,toggle]=useState(document.body.classList.contains('lightMode')),[credits,load]=useState([]),[serverInput,setServerInput]=useState(getSavedApiBase())
- useEffect(()=>{fetch('/licenses/models.json').then(r=>r.json()).then(load).catch(()=>{})},[])
+ const auth=useStreetDexAuth()
+ const [status,set]=useState(''),[light,toggle]=useState(document.body.classList.contains('lightMode')),[serverInput,setServerInput]=useState(getSavedApiBase())
  const p=db.players[user],account=db.cfg.users[user]
  async function verify(){
  set('Checking…')
  try{const {values}=await api('verify',{user});set(values.join()===[p.cash,...p.stock].join()?'All balances verified on-chain':'Balances refreshed')}catch{set('Unable to verify right now')}
  }
  return <div className="profile"><div className="row spread"><h2>Profile</h2><button className="btn" aria-label="Toggle theme" onClick={()=>{localStorage.light=String(!light);document.body.classList.toggle('lightMode',!light);toggle(!light)}}>{light?<Moon/>:<Sun/>}</button></div>
- <div className="panel"><div className="sectionLabel">Collector</div><div className="row actions">{players.map(u=><button className={'btn '+(user===u?'primary':'')} key={u} onClick={()=>{switchTo(u);set('')}}>{names[u]}{u===user&&<Check/>}</button>)}</div>
+ <div className="panel"><div className="row spread"><div className="sectionLabel" style={{margin:0}}>Account</div>{auth.authenticated?<button className="btn compact" onClick={auth.logout}><LogOut size={14}/>Sign Out</button>:<button className="btn compact primary" onClick={auth.login}><LogIn size={14}/>Sign In</button>}</div>
+ {auth.authenticated?<p style={{margin:'8px 0 12px'}}>{auth.email||short(auth.walletAddress)}</p>:<p style={{margin:'8px 0 12px'}}>Guest session</p>}
+ <div className="sectionLabel">Collector</div><div className="row actions">{players.map(u=><button className={'btn '+(user===u?'primary':'')} key={u} onClick={()=>{switchTo(u);set('')}}>{names[u]}{u===user&&<Check/>}</button>)}</div>
  <h2 style={{marginTop:16}}>{dx(p.cash)}</h2><div className="row"><div className="dot"/>Solana Devnet · MagicBlock</div>
  <button className="copy" onClick={async()=>{try{await navigator.clipboard.writeText(account.address);toast('Address copied')}catch{toast(account.address)}}}>{short(account.address)} <Copy size={16}/></button>
  <div className="row wrap">{link('Explorer',explorer(account.address,'devnet','address'))}<button className="inlineLink" onClick={()=>inspectTx(account.delegate,'devnet',{title:'DX Delegation'})}>Delegation <ChevronRight size={14}/></button></div>
@@ -70,12 +73,7 @@ function Profile({db,user,switchTo,toast,nav,inspectTx,refresh}){
  <div className="panel"><HistoryList user={user} db={db} inspectTx={inspectTx}/></div>
  {isNativeApp()&&<details className="panel"><summary><span className="row" style={{display:'inline-flex',gap:8}}><Server size={15}/>Connection</span></summary>
  <p style={{marginTop:10}}>Server: <code>{getCurrentApiBase()}</code></p>
- <div className="row" style={{gap:8,marginTop:8}}><input className="serverInput" placeholder="http://192.168.1.x:5213" value={serverInput} onChange={e=>setServerInput(e.target.value)}/><button className="btn compact primary" onClick={()=>{setSavedApiBase(serverInput);toast('Connection saved');refresh()}}>Save</button></div></details>}
- <details className="panel"><summary>Credits</summary>
- {credits.map(x=><p key={x.name}>{link(x.title,x.source)}<br/>{x.author.split(' (')[0]}</p>)}
- <p>{link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')}</p>
- <p>{link('Holo Card Studio','https://github.com/Elijah-Lin-Dancer/Holo-Card-Studio')} · {link('MIT','/licenses/Elijah-Lin-Dancer.license')}</p>
- <p>{link('Poly Haven','https://polyhaven.com/a/studio_small_09')} · {link('CLIP','https://huggingface.co/Xenova/clip-vit-base-patch32')}</p></details></div>
+ <div className="row" style={{gap:8,marginTop:8}}><input className="serverInput" placeholder="http://192.168.1.x:5213" value={serverInput} onChange={e=>setServerInput(e.target.value)}/><button className="btn compact primary" onClick={()=>{setSavedApiBase(serverInput);toast('Connection saved');refresh()}}>Save</button></div></details>}</div>
 }
 function Dialog({close,children,kind,busy}){
  const ref=useRef()
@@ -166,4 +164,4 @@ function App(){
  </Suspense>{status}</Dialog>:status}</>
 }
 document.body.classList.toggle('lightMode',localStorage.light==='true')
-createRoot(document.querySelector('#root')).render(<App/>)
+createRoot(document.querySelector('#root')).render(<AuthGate><App/></AuthGate>)

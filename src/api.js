@@ -1,4 +1,4 @@
-const CANDIDATES = ['http://127.0.0.1:5213', 'http://10.0.2.2:5213']
+const CANDIDATES = ['http://127.0.0.1:5213', 'http://10.0.2.2:5213', 'https://streetdex.pages.dev']
 
 export function isNativeApp() {
   return Boolean(

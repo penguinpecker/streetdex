@@ -451,3 +451,16 @@ body.lightMode .txRight .l1Delta{color:#0b5ea8}
  .fighterCard img{height:60px}
  .fighterCard b{font-size:17px}
 }
+
+/* Privy Auth Screen */
+.authScreen{min-height:100dvh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden;background:#0b0c0e}
+.authBackdrop{position:absolute;inset:0;display:grid;place-items:center;opacity:.22;pointer-events:none}
+.authBackdrop img{width:min(900px,130vw);object-fit:contain;filter:blur(2px)}
+.authCard{position:relative;z-index:1;width:min(420px,100%);background:rgba(22,24,27,.92);border:1px solid var(--line);border-radius:22px;padding:32px 26px;text-align:center}
+.authLogo{display:inline-flex;align-items:center;gap:10px;font:italic 800 34px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-1px;margin-bottom:16px}
+.authLogo img{width:34px;transform:skewX(-6deg)}
+.authLogo em{font-style:italic;color:var(--lime)}
+.authCard h1{font-size:44px;line-height:.95;margin:0 0 12px;padding:0}
+.authCard p{margin:0 0 20px;font-size:14px}
+.authGuest{margin-top:10px;background:transparent}
+.authFoot{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12px;color:var(--muted)}

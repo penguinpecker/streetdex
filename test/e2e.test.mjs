@@ -40,7 +40,8 @@ test('2. Live MagicBlock ER, Solana Devnet telemetry & 4/4 Verified Smart Contra
   assert.equal(data.tokens.length, 8)
   assert.equal(data.allSynced, true, 'All 8 SPL token balances should match MagicBlock ER')
   assert.ok(data.contracts, 'Expected contracts verification payload')
-  assert.equal(data.contracts.allVerified, true, 'All 4 on-chain programs must be verified')
+  assert.equal(data.contracts.allVerified, true, 'All 6 on-chain programs must be verified')
+  assert.equal(data.contracts.programs.length, 6, 'Expected 6 verified programs including MagicBlock VRF & StreetDex VRF Arena')
   assert.equal(data.contracts.audit.mintsVerified, 8, 'All 8 SPL mints must be active on Devnet')
   assert.equal(data.contracts.audit.delegatedAtas, 24, 'All 24 Ephemeral ATAs must be delegated to MagicBlock')
 })
@@ -113,7 +114,7 @@ test('4. End-to-End On-Chain P2P Market Atomic Swap on MagicBlock ER', async () 
   assert.equal(buyBack.data.players.collector2.cash, before.players.collector2.cash)
 })
 
-test('5. End-to-End On-Chain Car Card Battle Arena Wager on MagicBlock ER', async () => {
+test('5. End-to-End On-Chain Car Card Battle Arena (MagicBlock VRF + ER Wager)', async () => {
   const before = (await req('/api/state')).data
   const myCar = before.players.collector1.stock.findIndex((q) => q > 0)
   const oppCar = before.players.collector2.stock.findIndex((q) => q > 0)
@@ -121,7 +122,6 @@ test('5. End-to-End On-Chain Car Card Battle Arena Wager on MagicBlock ER', asyn
 
   const moves = ['pwr', 'spd', 'rar']
   const specialRound = 0
-  const expected = resolveBattle(myCar, oppCar, moves, specialRound)
   const wager = 100
 
   const battleRes = await req('/api/action', {
@@ -137,8 +137,10 @@ test('5. End-to-End On-Chain Car Card Battle Arena Wager on MagicBlock ER', asyn
   const battleTx = battleRes.data.history[0]
   assert.equal(battleTx.type, 'battle')
   assert.equal(battleTx.price, wager)
-  assert.equal(battleTx.winner, expected.playerWon ? 'collector1' : 'collector2')
+  assert.ok(['collector1', 'collector2'].includes(battleTx.winner))
   assert.ok(battleTx.sig, 'Battle must produce a confirmed MagicBlock ER transaction signature')
+  assert.ok(battleTx.vrfSig, 'Battle must produce a confirmed MagicBlock VRF request signature on Devnet')
+  assert.equal(battleTx.vrfRandomness?.length, 64, 'Battle must record 32-byte verifiable MagicBlock VRF randomness')
 
   // Verify battle wager settled gaslessly on MagicBlock ER
   const inspected = await req(`/api/tx?sig=${encodeURIComponent(battleTx.sig)}&layer=er`)
@@ -147,6 +149,15 @@ test('5. End-to-End On-Chain Car Card Battle Arena Wager on MagicBlock ER', asyn
   assert.equal(inspected.data.fee, 0)
   assert.equal(inspected.data.instructions[0].programName, 'SPL Token')
   assert.equal(inspected.data.instructions[0].info.amount, String(wager))
+
+  // Verify MagicBlock VRF request transaction on Solana Devnet
+  const vrfInspected = await req(`/api/tx?sig=${encodeURIComponent(battleTx.vrfSig)}&layer=devnet`)
+  assert.equal(vrfInspected.status, 200)
+  assert.equal(vrfInspected.data.status, 'finalized')
+  assert.ok(
+    vrfInspected.data.instructions.some((ix) => ix.programId === 'dRMchHzayuRnvELaXRLMgXup6L2s8fcPSwffC4MfoM7'),
+    'Expected StreetDex VRF Arena instruction on Devnet'
+  )
 })
 
 test('6. Solana Devnet L1 Delegation Transaction Proof Inspector', async () => {

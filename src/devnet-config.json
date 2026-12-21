@@ -1,0 +1,194 @@
+{
+  "mint": "5a4CFPDDXTtAswWjE5wafBVUrHJRarBWGMrz2TSTTBPy",
+  "users": {
+    "authority": {
+      "address": "7TBarhWXuwJWmH3yuJ1Vz4KmWghPrDmqzXoCPNRg2zqU",
+      "ata": "ARDqS1R9DDurJwBWbrRnMSkmvhWrv6YJYtYoXuK6Dv5p",
+      "issue": "bPgN1qYF4wYducDwwSxbtbWLnP2YVzb4knqe9sH1NzJpJ16Ja9ErL85NvTu32XeNju1nWG8adQrEyJW1GAMpGge",
+      "delegate": "2uZVDirynA8FT2Niv96eqF3kBoXQXAvhK9guN8SjqgYu51LsziavqscpqrS64noJP4PkkE6YzTH3Gb7r1vQHDgEN"
+    },
+    "collector1": {
+      "address": "6wkUvjtbhNaop7B1fJ5EmgVwxmfeBvBmq4s2R7aSmYBr",
+      "ata": "AAww3HB2z7f5HtUrZNBAevaaXoQ3awzgz3mPmQi4y3J1",
+      "issue": "5tCdjzT78ZaMFJUxeupChvcQH5Gz5ttuTMW32YWzHXx7MoJnHQ9EYXyk1KJJ3PrSN2SgpFRYeETV7Pg5kZc8wv6x",
+      "delegate": "3eh6q9Ar5CfhwDYhVJXAYaXKNyLuuZChR14UbfU7nrW135Hv1sPwR6iDjYQwdUArns4f1sEM8k7S9Z4etejqLyhZ"
+    },
+    "collector2": {
+      "address": "EpSrB9pDREwefRKeqm6SMnQ6T28mvXCyYJNbPK7DmGMk",
+      "ata": "HqyhWFpj6ZW5ddAkRPPhNzUwappwhaPws9ZnPPAHbT23",
+      "issue": "gNLWZNKnDQ1TQjRBnYyjArfT6nQt5RjkKc6wQybyBnG4mhA4u6vQSZNF655JaL9zEM5sec3BVQ8bCTJwVR2q96r",
+      "delegate": "3cfBy63HjVxsLmtCgpBLCJXo5nzxES4RV227FL6zirRUZH2ctLBKh46kSWzAzDmq6SbMusmX5BDHxxGgKbmGX26c"
+    }
+  },
+  "creation": "27vM6skqHa9hpaxtcCkUdf1vDfh1tsSJQbAngQ4wtKsL8V8DZAatMhXym9LSjQoA2uTNSGN575fHC1cvvDED6wUh",
+  "series": {
+    "bugatti_bolide_2024": {
+      "mint": "BnoyiGgwSwS2TatK5Vf9k5qPvAuSAi1CpLChgS2NvC42",
+      "users": {
+        "authority": {
+          "address": "7TBarhWXuwJWmH3yuJ1Vz4KmWghPrDmqzXoCPNRg2zqU",
+          "ata": "4KhmuWYHm6NEgpy5STDKegyuQ1oU5x5tzHuEDJqzYy7a",
+          "issue": "5wuYsukBqKDz2AMi7zpVYDdr4KmU1jLtExd2GRXhAAUyTVLrcFwd78NtmgDJUJHkDVqAHJbk7eJ3DMNeCuvREpUk",
+          "delegate": "3MxAJXzKCs6V1uCdXVkBFVnrxnYTcEQ5JNhcp7R6QabSQEHF5f8yJYHdob5ZGZXQD1b6LNxY3NxNZcU6dCrs4s15"
+        },
+        "collector1": {
+          "address": "6wkUvjtbhNaop7B1fJ5EmgVwxmfeBvBmq4s2R7aSmYBr",
+          "ata": "FFg1VsyqVp7TQtcY3acS4pYmTvawLpDxn9aJz3ht1PR",
+          "issue": "2YJHHceCGDaxMXS48q9pqzu6marh86EcrCMFACBsr5n2zgXVNdRtzAQnqJoLgX4EYeWyMkCdHmTc91vzn8TbfeKh",
+          "delegate": "6dfTuScKtNd2Q22UXNx8G8kF2ymfkK6PzxZYU7YcGCQrKhay2BUx3nsfctLkxJ4DrGbDFcNytbUEmxnWd3GS1Zj"
+        },
+        "collector2": {
+          "address": "EpSrB9pDREwefRKeqm6SMnQ6T28mvXCyYJNbPK7DmGMk",
+          "ata": "FakLtA9PtQMAGxDyLQcFUNPkB9QTTM35fx7WiAAwchYy",
+          "issue": "4pkqUMwoUsSBTE6EU3znScnWJvbvsdNNrQrqBUQDhznsgjhxmP3p2tE3gfpucyw27Gp64U18BBrpEjC2t5EvosSv",
+          "delegate": "3RmexLxbaQRKwJtcZV5hYs4d9U4tdKQSxJKuPGCDXuE9HNFHQh2HQ5cdVsDBMBntwBsr43Coju2E4mHBagMFgZ96"
+        }
+      },
+      "creation": "WBHc5X4z4q9G9EnQwoJmbNSfV287AH1nqpMuipVDa7nYAtb6axT1tdurbyMqER6dBAnALHBpoZK4YGdEwdnhct3"
+    },
+    "ford_gt40": {
+      "mint": "HrRZ43SUJRLHt7AXBFKJ1Cjs9Q5suYb7dpJgYkzUibnk",
+      "users": {
+        "authority": {
+          "address": "7TBarhWXuwJWmH3yuJ1Vz4KmWghPrDmqzXoCPNRg2zqU",
+          "ata": "4rWYStZob6abXEveHN4cHbhTp25PxpN2r4eM1koJDSyF",
+          "issue": "4Dk8mDwTPuLHdNZNQUPCvV5sw5zzNGgpieMbcSx7zgaWtuAC169qG95mL7RT3tdydKg5w8p2mY9Qnt9ZS9xvZCKq",
+          "delegate": "4aLtnkmLwJaFfuCtzVkp9T6Bk9TQ5BvWucZJ2GHy4Hyy7vDNiCH2hRBLN7bKmaWWQFiJB8xfC8SeEtCTmkuBB55c"
+        },
+        "collector1": {
+          "address": "6wkUvjtbhNaop7B1fJ5EmgVwxmfeBvBmq4s2R7aSmYBr",
+          "ata": "JBx5EdUmqWUNQS1EzH7hJTTeF5KZD9ukV78zuTAReJib",
+          "issue": "2dgqgBrGBxqn1acqr2bu8X7xgUohkHBrgLYN2Jy4JkFdKkDrXSv36ocQ6cvhyqK2t9cCezmURGhFLpLoHAVdPTJV",
+          "delegate": "5R5kNUqc9Y9N1gBZdirxGzamPcxk4uxxLzSDdsUuU2paSnv7M12RRzPo6M7m3vXCHZDe6cUC7ztNdCZpB8Z3vdyV"
+        },
+        "collector2": {
+          "address": "EpSrB9pDREwefRKeqm6SMnQ6T28mvXCyYJNbPK7DmGMk",
+          "ata": "GffbgPDmb3eFEGHTk3qqESJqHqNa5aUqRLqaknw2NUMX",
+          "issue": "EWkQSLzNg3Fmmn2YXDwohogJMXjWHtszUSokqaM6j8hzmjaAFzSf94WiDcPjvzYEkZWgdnv2DnmUdWgfDnxjRsx",
+          "delegate": "5d1rkiitajBL9JfMSVgQj3nKUPeYhvi1NUfZxDsbcHA73UxddCdbyA3WfBXA7qrTNTbFp8mdRtgYeRmy8fmYQB3f"
+        }
+      },
+      "creation": "2YWay6i5D6hWusoepBT31zySqYeNnePyoDYWwP6M7XAFekRjmF8MfmAconfu11WApxoXYkt3D3VnqNNbByRD1P6F"
+    },
+    "bmw-m4": {
+      "mint": "5j2BwnPSstLGjX5FP3FQRXynMPtr4GCqy43sxswGnGc7",
+      "users": {
+        "authority": {
+          "address": "7TBarhWXuwJWmH3yuJ1Vz4KmWghPrDmqzXoCPNRg2zqU",
+          "ata": "APgQTUFmZ87vwESWfrVbGCCmBHTNfHkiQGXsxmaW86n7",
+          "issue": "4dbbT5vRhhvnxSWTkCpsTPWqmSnr7b13x1xYkj7brLvRamxC4qcRfCwNmAXJcif7t7W7UjGRQPQPU5YqAtzAKd8Y",
+          "delegate": "5X1cdwmZkVAR66qRdh6jYXoWAS98xwrPfSEu1ir41xz8Kc9MGRTHxY2QeC9zmJtJZReJjhJpUSdy81weNoNxtq4L"
+        },
+        "collector1": {
+          "address": "6wkUvjtbhNaop7B1fJ5EmgVwxmfeBvBmq4s2R7aSmYBr",
+          "ata": "3y2QYk7yG4ZU7vwCYj2TYNJN5bbNRVE7DRgNJYV5MTdM",
+          "issue": "3s6SmegUHEffY2DBSBw8MhAgheyQkcgDXebaPHqcdenqEfyUesBVhmLq2oeiYS92o8zpFWGNXBLyhvgArvkyDcTu",
+          "delegate": "468spgDvNX7UFZEoYuDQFi77UbFDvp6xQsZvmd69ApoUYyC7aueh4iJyRrXSxWBqdRqkjpDiC7NB7SNXo2wVJsWD"
+        },
+        "collector2": {
+          "address": "EpSrB9pDREwefRKeqm6SMnQ6T28mvXCyYJNbPK7DmGMk",
+          "ata": "9SUosDYQe6h4E5wuzuYZPG2jT3K5NTBtcuTNwY8d3H1A",
+          "issue": "2GXnYF8rLGCRWL1xPrf3CGteBz2Rm1dgTzjHLbZJfgumbFEm2PpycTMAMBA4Q4L2yjUCFQjjH3a42ceiVLQPF1V6",
+          "delegate": "2bRuRTynTnuKp9PcDf1opRE18Jmky63jaoYCuYdNpVfai532xPdCJbPeQC3MurC4djvoUo9679YUaopDNwnPmMJ3"
+        }
+      },
+      "creation": "5adKDyhgpFXUg3xWTAf1RhKGfAtRWKB6QpgTuxYVhdno9HRdQ2pA8KjvhAmRmbsMQjGoiYJJuBuxaCX4WVDBBTPw"
+    },
+    "lancia_037_stradale_1978": {
+      "mint": "3V2VuqdKn227Sy8MduezhLBtyX2g7PEWJnyhDrRkambw",
+      "users": {
+        "authority": {
+          "address": "7TBarhWXuwJWmH3yuJ1Vz4KmWghPrDmqzXoCPNRg2zqU",
+          "ata": "FAjCW7pVNHMK4pR8NHhNeha2tTWWkN9nqgtF3ehHrP7Z",
+          "issue": "526Ti4koisNtnDsDeV2rTvrQ1ZhsxKVqpppH7hCNmCnUBJHeP8w6EynhUw4mSXWwdExDJeuhsF7Ad7hToRRXjpcE",
+          "delegate": "3Dard7ctHd32Fk79YqDFjgFSEiWANNGAvzeKzVxV6Q25noywT1rm7zg2Zp3JB9RojHFNHw2ZDHczdaP4aRQHTFrD"
+        },
+        "collector1": {
+          "address": "6wkUvjtbhNaop7B1fJ5EmgVwxmfeBvBmq4s2R7aSmYBr",
+          "ata": "7zgb7fzH6uNuY3Vk5jYze9iJDdCjk41eucuSevDzMwGr",
+          "issue": "5GyH1F9fttYQ9cmLDk3Vpet67nT7W6XE2ZFWGPaS2ZbCqNovmRBtwpPCDYoGcBF1VwFhYXbAXnQuoranQftHzxVg",
+          "delegate": "8MUZTFXmtiZaQTmvtQDhfYbojXR6TMFbhjeVYruG9jbpASep3SMrsGgQ2Lsi1mTyWk93R2jKuf3ytBjQg6Vt4xD"
+        },
+        "collector2": {
+          "address": "EpSrB9pDREwefRKeqm6SMnQ6T28mvXCyYJNbPK7DmGMk",
+          "ata": "J3uooiExY1kGZGv25u3XvazGPSF1Br8xR1wThZSRxDPx",
+          "issue": "8fL92ffAQ1L4jAdAsSMhbLFmFXBQj3m4oVVGCszs2hJpufHcwbX6v1NGbyuussExaYkfz3XA6jwUxQob797nH4s",
+          "delegate": "5JuMJVEhLAasCpvtagFVrKVerjtQ7AAnyXP9jXxUiAmidYFb6ixZvtbiKSFBTsotsdygYaDLqMz4oCmWEPk3Kbws"
+        }
+      },
+      "creation": "4oEDxqWDffPnMjK6UhgUYxHFSxf4wyw4NXbygfDRyVXExm527sCfBdDwH9EJ2BgRxbnumJ23s5jKxJA2UFDcT91c"
+    },
+    "dodge_challenger_rt": {
+      "mint": "6UKYUFzJAZcxTFxRngNKfCRjhLAKt5aBPRm5tipqgMJq",
+      "users": {
+        "authority": {
+          "address": "7TBarhWXuwJWmH3yuJ1Vz4KmWghPrDmqzXoCPNRg2zqU",
+          "ata": "GH9okp6VaaGJdNBAUseMeZYYenD6P8nzpeast2c7RxyR",
+          "issue": "3fXtreTpMhfefqPam7GSorDrCAtb84yEArq4zQXvU9uJmRW11HCCcC2rZ29mvEgicRDm7gdYxVgdkCpebyhMmtCx",
+          "delegate": "4fdkpGxEFBztw7wvhj3RejGCF2EgVhoeYS4ft9ciiNadCHszK5mUmScZNLJBCk6Rgxj9YFGvyyzd1WMu1RhHY9Jw"
+        },
+        "collector1": {
+          "address": "6wkUvjtbhNaop7B1fJ5EmgVwxmfeBvBmq4s2R7aSmYBr",
+          "ata": "EH6RbZXUKPFn1dCbBVCAEwC2Ko386yV6bfaPn9TJVGCm",
+          "issue": "32rznvgVcJKoZJJ8oE8fYPgAyTGyusyCJbuNSpWPwoTqpvYNLn1jyR9jBvay4K86hi7pejff7wXd7DVybxf7LLLw",
+          "delegate": "2Wzd9BS9F5Aewnq3SYo4sKw6KoWtSZh8aeCojgd1YbcWtzqeM6D5MXajrCZndWmW2gjicwEMEqzZeRXqbGQ16egG"
+        },
+        "collector2": {
+          "address": "EpSrB9pDREwefRKeqm6SMnQ6T28mvXCyYJNbPK7DmGMk",
+          "ata": "6NuGSGCVvT67ogFmr24T6cwB6KDkvqMhRNqvPmuikDLE",
+          "issue": "4NSoJtZKzuKQvtqhsnTtQmLyZdGG5nzKhd7zHPFH6Ne3rWPVpLAGpuoU7bjadCCqB3PFadgfSGqaVYDmHxxQZNaA",
+          "delegate": "23oZmP8Ac9t6YdTmN46oB71m5yKNE11agcMgUfeABnqdsMFenV9qWVda2WG9zvBgSnxYmvPJmjmAD9Sc1escdySs"
+        }
+      },
+      "creation": "5e9qffeFsENrzMA29cnvNT2CXF748siBYL7xkuQD8qQHsVfdCY3UL2ckU6miXrVgDuVtHQCgNDGbuoFLNc1Kwzn1"
+    },
+    "ferrari_599": {
+      "mint": "8zh7UgDCFGZUinXaceatyWcK4S5F36jDm4D9vQ2r5LU2",
+      "users": {
+        "authority": {
+          "address": "7TBarhWXuwJWmH3yuJ1Vz4KmWghPrDmqzXoCPNRg2zqU",
+          "ata": "794WFpuSFRP4MGVh9qLrTRxrG2mSyvW1De3aagHEVQLo",
+          "issue": "X3ZJ1AXNEGD4UR5T3QRG5rRTfMx8XAtwA3o4Nq8vfg92XmjZDo2GFKXswhgjtQtxpdLrRrgCUDESVmdZpCRye5E",
+          "delegate": "4HHM6Sfb5ARie159YwPSfmFBLymBxxbqUSdkXeoHkb2avmAPecQUVGcUmDQJeDmMCHhzBk36GfC91hwR4HpjweuS"
+        },
+        "collector1": {
+          "address": "6wkUvjtbhNaop7B1fJ5EmgVwxmfeBvBmq4s2R7aSmYBr",
+          "ata": "BiqgDrt6zoEguZjVmCjsXyuN47eVVZDE5zF2Fpj8reTk",
+          "issue": "yTF4tjeUVwJorQdk7iJ4GjaZXCDo5jHWmG27mkPVafYERdENs92KsgMs2YqfcRkRpUN2PvS2arBJFwF2Zxbm4fZ",
+          "delegate": "4BwtPrsxrVRSgos81mSKqjmHpAamqyTCtWaB8x8wmNXLKibR7KU7KhLjLHsvjpe3pNB7k4H6BrPLnVREbKRBszmW"
+        },
+        "collector2": {
+          "address": "EpSrB9pDREwefRKeqm6SMnQ6T28mvXCyYJNbPK7DmGMk",
+          "ata": "H5aRe1xZ7fdUz5ahVjL2b4HsgRj632cGsv5cMeTpbmgY",
+          "issue": "5A6Detxjwcxd2xwyyKA3dvaVV93YfWdrZt4BDTjVZradwE7z7WDzwV4WFa29MqGQG6hn3HiecdUzgQy6TPYAgPBW",
+          "delegate": "4UfrV8b26CZ8ADkKU2ycFq6GWzU8uUhsWqx6sg3sgfvTPrXkGYLbXy53u5PxUMaKYbckBKWaqi9WxeajDDnXwxSw"
+        }
+      },
+      "creation": "5RwGSj7JemUo3u6RhLGcZjmxw6t1HxBz6i5h8wgGSFVBPJSujKGsYPgqV8u4xc5bJ6MWs1mN9nWRJ7at9c1xuaAB"
+    },
+    "bmw_x6m": {
+      "mint": "372hU84eeMatd3n2CUpLVX8pu2PM8rR6iCTu92vbuWWb",
+      "users": {
+        "authority": {
+          "address": "7TBarhWXuwJWmH3yuJ1Vz4KmWghPrDmqzXoCPNRg2zqU",
+          "ata": "BiC9ooKMG3j4Thsx6HSwKz2YXNzmEKeRbuDnKtzkCBP",
+          "issue": "5BYQbSV5oXCtpFUjfvesDJkB2yWWXrPa6F9pFgSESZYhtVA1uJz6Q8oK46tAkvhVnEUbeS1wEMPr1192YyJgq7ve",
+          "delegate": "5WuJafak1CknEyZviCgPQ1g8nitS77dPsdqFAW3ab1BvbpivGZokFpQ6JKB7r961sQoBX9u6y2sWL23fL9nvujJz"
+        },
+        "collector1": {
+          "address": "6wkUvjtbhNaop7B1fJ5EmgVwxmfeBvBmq4s2R7aSmYBr",
+          "ata": "mxXVbKYZRxTTrDX1mEuuBJzX3tzWjExadjnGcsZWyKc",
+          "issue": "5BHMTBbWoSG4YH1kZx8VXwJM33NH6BRkrWdc185cxmCWC8LgCPGDc6dg5zpxVrka126o5esgGe4Q9Bn65wSTJMfo",
+          "delegate": "2hmHCnT1Qgw5MYTCZJZJddgxWRcyJ1p5FTQQdHzjxqWcHAHqwv1jBZjmodzewYaBpYCZW4RvNqMbyfMSFWeR9WX2"
+        },
+        "collector2": {
+          "address": "EpSrB9pDREwefRKeqm6SMnQ6T28mvXCyYJNbPK7DmGMk",
+          "ata": "DpwyPi17PhHr7SVGxYMPCqJ4xyBrtVgopnxSHD5M5Vqx",
+          "issue": "4Ex4aff2fgFb9SgpHVpjSKst6hrBYm9Grm89MBY5erLbU2zASKvm8Q347R3ZNn6S3JgRF8ESVKdEt6rm7NYHAq2E",
+          "delegate": "5xReEhVqjcudFyamcJ3P8Z4R7KkqK465vHmci3ae7ezuZEbiszUPm9wBCUXRJpYuFEsGXwZi82PBnHorj8iSimsh"
+        }
+      },
+      "creation": "3f8d46qch48vQrvBG4vcw6zAdEwW5Hh8iEfoXxbADGjGgEVMiHZu3sXcprdMgSwUEF3EqCWBo2GkEYoD1KkfNMYq"
+    }
+  }
+}

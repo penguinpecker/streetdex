@@ -8,11 +8,13 @@ weights/
 .DS_Store
 __pycache__/
 target/
+program/target/
 *.apk
 android/local.properties
 android/build/
 android/app/build/
 android/.gradle/
 android/app/src/main/assets/public/
+.wrangler/
 .agents/
 skills-lock.json

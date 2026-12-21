@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS app_state (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  data TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS scan_tickets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  picks TEXT NOT NULL,
+  expires_at INTEGER NOT NULL
+);

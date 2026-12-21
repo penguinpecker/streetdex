@@ -410,7 +410,7 @@ export default function ChainView({ db, user, switchTo, toast, inspectTx }) {
           ['MagicBlock', erTxs.length],
           ['Devnet', devnetTxs.length],
           ['Tokens', chain?.tokens?.length || 8],
-          ['Contracts', chain?.contracts?.programs?.length || 4],
+          ['Contracts', chain?.contracts?.programs?.length || 6],
         ].map(([label, count], idx) => (
           <button
             key={label}
@@ -431,7 +431,7 @@ export default function ChainView({ db, user, switchTo, toast, inspectTx }) {
                 <b>Verified Contracts</b>
               </div>
               <span className="statusPill ok">
-                <Check size={11} /> {chain?.contracts?.allVerified ? '4 / 4 Verified' : 'Checking'}
+                <Check size={11} /> {chain?.contracts?.allVerified ? `${chain.contracts.programs.length} / ${chain.contracts.programs.length} Verified` : 'Checking'}
               </span>
             </div>
             <div className="metricGrid" style={{ marginTop: 12, marginBottom: 0 }}>
