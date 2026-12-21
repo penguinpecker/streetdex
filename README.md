@@ -24,7 +24,7 @@ Spot real cars with your camera, collect rare 3D holographic car cards as on-cha
 - **Marketplace (Dealer & P2P)**: List owned car editions for other collectors or sell instantly for 80% liquidity. Every P2P purchase executes as a **single atomic 2-instruction SPL swap** (DX payment + car edition transfer) on MagicBlock ER with **0 SOL fee**.
 - **Card Battle Arena (MagicBlock VRF + ER)**: Select a car card from your garage, challenge a rival collector's card, stake DX, play 3 tactical stat rounds with class matchups and signature moves, conclude the match with **MagicBlock VRF** verifiable randomness, and settle the DX payout gaslessly on **MagicBlock ER**.
 - **On-Chain Activity & Transaction Receipts**: Dedicated **Txns** tab showing live MagicBlock ER & Solana Devnet slots, RPC latency, SPL token balances, verified smart contracts, and an in-app receipt inspector with decoded instructions, accounts, fees, compute units, and logs.
-- **Privy Account Auth**: Seamless email, Google, and wallet account creation with embedded Solana wallets across both Web (`streetdex.pages.dev`) and the Android APK.
+- **Privy & Solana Seeker Wallet Auth**: Email, Google, and embedded Solana wallets via Privy alongside native **Solana Seeker Mobile Wallet Adapter (MWA 2.0)** support on Android and browser Solana wallets on web.
 
 ---
 
@@ -34,8 +34,8 @@ Spot real cars with your camera, collect rare 3D holographic car cards as on-cha
 
 ```mermaid
 flowchart TB
-    subgraph Client["StreetDex Clients (Web: streetdex.pages.dev · Android APK)"]
-        Auth["Privy Auth & Embedded Wallets"]
+    subgraph Client["StreetDex Clients (Web: streetdex.pages.dev · Android Seeker APK)"]
+        Auth["Privy Auth & Solana Seeker MWA 2.0"]
         UI["Garage · 3D Studio · Marketplace"]
         Arena["Card Battle Arena"]
         TxTab["On-Chain Activity & Receipt Inspector"]

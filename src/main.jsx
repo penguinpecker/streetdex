@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState,lazy,Suspense} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Warehouse,Store,Trophy,ArrowUpRight,ScanLine,Wallet,ChevronRight,ChevronLeft,ChevronDown,X,Box,Search,ArrowDownUp,Check,Activity,Copy,ExternalLink,ShieldCheck,LoaderCircle,Sun,Moon,Star,Layers,ArrowRight,LockKeyhole,Server,Swords,LogIn,LogOut} from 'lucide-react'
+import {Warehouse,Store,Trophy,ArrowUpRight,ScanLine,Wallet,ChevronRight,ChevronLeft,ChevronDown,X,Box,Search,ArrowDownUp,Check,Activity,Copy,ExternalLink,ShieldCheck,LoaderCircle,Sun,Moon,Star,Layers,ArrowRight,LockKeyhole,Server,Swords,LogIn,LogOut,Smartphone} from 'lucide-react'
 import '@fontsource-variable/inter'
 import '@fontsource/barlow-condensed/latin-800-italic.css'
 import '@fontsource/barlow-condensed/latin-700.css'
@@ -65,6 +65,10 @@ function Profile({db,user,switchTo,toast,nav,inspectTx,refresh}){
  return <div className="profile"><div className="row spread"><h2>Profile</h2><button className="btn" aria-label="Toggle theme" onClick={()=>{localStorage.light=String(!light);document.body.classList.toggle('lightMode',!light);toggle(!light)}}>{light?<Moon/>:<Sun/>}</button></div>
  <div className="panel"><div className="row spread"><div className="sectionLabel" style={{margin:0}}>Account</div>{auth.authenticated?<button className="btn compact" onClick={auth.logout}><LogOut size={14}/>Sign Out</button>:<button className="btn compact primary" onClick={auth.login}><LogIn size={14}/>Sign In</button>}</div>
  {auth.authenticated?<p style={{margin:'8px 0 12px'}}>{auth.email||short(auth.walletAddress)}</p>:<p style={{margin:'8px 0 12px'}}>Guest session</p>}
+ <div className="row spread wrap" style={{gap:8,padding:'10px 0 14px',borderBottom:'1px solid var(--line)',marginBottom:14}}>
+  <div><div className="sectionLabel" style={{margin:0}}>Solana Seeker Wallet</div><div style={{fontSize:13,marginTop:3}}>{auth.seekerWallet?`${auth.seekerWallet.label} · ${short(auth.seekerWallet.address)}`:'Not connected'}</div></div>
+  {auth.seekerWallet?<div className="row" style={{gap:6}}><button className="btn compact" onClick={async()=>{try{const r=await auth.signSeeker('StreetDex Seeker Proof · '+Date.now());toast('Signed: '+short(r.signature))}catch(e){toast(e.message)}}}>Sign Proof</button><button className="btn compact" onClick={async()=>{await auth.disconnectSeeker();toast('Seeker disconnected')}}>Disconnect</button></div>:<button className="btn compact primary" disabled={auth.seekerBusy} onClick={async()=>{try{const w=await auth.connectSeeker();toast('Connected '+short(w.address))}catch(e){toast(e.message)}}}><Smartphone size={14}/>{auth.seekerBusy?'Opening…':'Connect Seeker'}</button>}
+ </div>
  <div className="sectionLabel">Collector</div><div className="row actions">{players.map(u=><button className={'btn '+(user===u?'primary':'')} key={u} onClick={()=>{switchTo(u);set('')}}>{names[u]}{u===user&&<Check/>}</button>)}</div>
  <h2 style={{marginTop:16}}>{dx(p.cash)}</h2><div className="row"><div className="dot"/>Solana Devnet · MagicBlock</div>
  <button className="copy" onClick={async()=>{try{await navigator.clipboard.writeText(account.address);toast('Address copied')}catch{toast(account.address)}}}>{short(account.address)} <Copy size={16}/></button>
